@@ -1,0 +1,66 @@
+{
+  "name": "pindah-backup-agent",
+  "version": "1.0.0",
+  "description": "SQL Server backup agent with Cloudflare R2 offsite storage",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && node scripts/generate-icon.js && electron-builder --win",
+    "dist:portable": "npm run build && node scripts/generate-icon.js && electron-builder --win portable",
+    "dist:dir": "npm run build && node scripts/generate-icon.js && electron-builder --win dir",
+    "icon": "node scripts/generate-icon.js"
+  },
+  "build": {
+    "appId": "com.pindah.backup-agent",
+    "productName": "Pindah Backup Agent",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon-small.png",
+        "to": "icon-small.png"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pindah Backup Agent",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/lib-storage": "^3.600.0",
+    "electron-store": "^6.0.1",
+    "mssql": "^11.0.1"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.0",
+    "@types/node": "^20.14.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^26.8.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.5.0"
+  }
+}
